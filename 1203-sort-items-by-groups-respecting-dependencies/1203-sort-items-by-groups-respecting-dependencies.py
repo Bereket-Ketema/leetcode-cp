@@ -1,68 +1,55 @@
 from collections import defaultdict, deque
+from typing import List
 
 class Solution:
-    def sortItems(self, n, m, group, beforeItems):
-        # Assign unique groups to ungrouped items
+    def sortItems(self, n: int, m: int, group: List[int], beforeItems: List[List[int]]) -> List[int]:
+        group_id = m
         for i in range(n):
             if group[i] == -1:
-                group[i] = m
-                m += 1
-
-        # Graphs
+                group[i] = group_id
+                group_id += 1
+                
         item_graph = defaultdict(list)
-        group_graph = defaultdict(list)
-
         item_indegree = [0] * n
-        group_indegree = [0] * m
-
-        # Items in each group
-        group_items = defaultdict(list)
-        for i in range(n):
-            group_items[group[i]].append(i)
-
-        # Build graphs
+        
+        group_graph = defaultdict(list)
+        group_indegree = [0] * group_id
+        
         for curr in range(n):
             for prev in beforeItems[curr]:
                 item_graph[prev].append(curr)
                 item_indegree[curr] += 1
-
+                
                 if group[prev] != group[curr]:
                     group_graph[group[prev]].append(group[curr])
                     group_indegree[group[curr]] += 1
-
-        def topo_sort(nodes, graph, indegree):
-            q = deque([x for x in nodes if indegree[x] == 0])
+                    
+        def topo_sort(graph: defaultdict, indegree: List[int], nodes: List[int]) -> List[int]:
+            queue = deque([node for node in nodes if indegree[node] == 0])
             order = []
-
-            while q:
-                node = q.popleft()
-                order.append(node)
-
-                for nei in graph[node]:
-                    indegree[nei] -= 1
-                    if indegree[nei] == 0:
-                        q.append(nei)
-
+            while queue:
+                u = queue.popleft()
+                order.append(u)
+                for v in graph[u]:
+                    indegree[v] -= 1
+                    if indegree[v] == 0:
+                        queue.append(v)
             return order if len(order) == len(nodes) else []
-
-        # Topological sort groups
-        group_order = topo_sort(list(range(m)), group_graph, group_indegree)
-        if not group_order:
-            return []
-
-        # Topological sort items
-        item_order = topo_sort(list(range(n)), item_graph, item_indegree)
+            
+        item_order = topo_sort(item_graph, item_indegree, list(range(n)))
         if not item_order:
             return []
-
-        # Group items according to item topo order
-        ordered_items_by_group = defaultdict(list)
+            
+        group_order = topo_sort(group_graph, group_indegree, list(range(group_id)))
+        if not group_order:
+            return []
+            
+        ordered_groups = defaultdict(list)
         for item in item_order:
-            ordered_items_by_group[group[item]].append(item)
-
-        # Build final answer following group order
-        result = []
+            ordered_groups[group[item]].append(item)
+            
+        ans = []
         for g in group_order:
-            result.extend(ordered_items_by_group[g])
-
-        return result
+            ans.extend(ordered_groups[g])
+            
+        return ans
