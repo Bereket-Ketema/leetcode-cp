@@ -1,12 +1,18 @@
+from typing import List
+
 class Solution:
-    def isPrefixString(self, s, words):
-        cur = ""
-
-        for w in words:
-            cur += w
-            if cur == s:
-                return True
-            if len(cur) > len(s):
+    def isPrefixString(self, s: str, words: List[str]) -> bool:
+        curr = []
+        curr_len = 0
+        target_len = len(s)
+        
+        for word in words:
+            curr.append(word)
+            curr_len += len(word)
+            
+            if curr_len == target_len:
+                return "".join(curr) == s
+            if curr_len > target_len:
                 return False
-
+                
         return False
