@@ -1,4 +1,4 @@
-<h2><a href="https://leetcode.com/problems/bulb-switcher-ii">672. Bulb Switcher II</a></h2><h3>Medium</h3><hr><p>There is a room with <code>n</code> bulbs labeled from <code>1</code> to <code>n</code> that all are turned on initially, and <strong>four buttons</strong> on the wall. Each of the four buttons has a different functionality where:</p>
+<h2><a href="https://leetcode.com/problems/bulb-switcher-ii/?envType=daily-question&envId=2026-12-25">672. Bulb Switcher II</a></h2><h3>Medium</h3><hr><p>There is a room with <code>n</code> bulbs labeled from <code>1</code> to <code>n</code> that all are turned on initially, and <strong>four buttons</strong> on the wall. Each of the four buttons has a different functionality where:</p>
 
 <ul>
 	<li><strong>Button 1:</strong> Flips the status of all the bulbs.</li>
