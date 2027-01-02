@@ -1,8 +1,4 @@
 class Solution:
-    def secondHighest(self, s):
-        nums = sorted(set(int(c) for c in s if c.isdigit()))
-        
-        if len(nums) < 2:
-            return -1
-        
-        return nums[-2]
+    def secondHighest(self, s: str) -> int:
+        digits = sorted({int(c) for c in s if c.isdigit()}, reverse=True)
+        return digits[1] if len(digits) >= 2 else -1
